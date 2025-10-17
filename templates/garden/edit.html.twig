@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Edit Garden</h1>
+
+{{ form_start(form) }}
+  {{ form_widget(form) }}
+  <button type="submit">Update</button>
+{{ form_end(form) }}
+
+<form method="post" action="{{ path('garden_delete', {id: garden.id}) }}" onsubmit="return confirm('Delete?');">
+  <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ garden.id) }}">
+  <button type="submit">Delete</button>
+</form>
+
+<a href="{{ path('garden_index') }}">Back</a>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Garden List</h1>
+
+<a href="{{ path('garden_new') }}">Add new garden</a>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Visit Date</th>
+    <th>Actions</th>
+  </tr>
+  {% for garden in gardens %}
+    <tr>
+      <td>{{ garden.id }}</td>
+      <td>{{ garden.name }}</td>
+      <td>{{ garden.location }}</td>
+      <td>{{ garden.status ? 'Active' : 'Inactive' }}</td>
+      <td>{{ garden.visitdate ? garden.visitdate|date('Y-m-d') : '' }}</td>
+      <td>
+        <a href="{{ path('garden_edit', {id: garden.id}) }}">edit</a>
+        <form method="post" action="{{ path('garden_delete', {id: garden.id}) }}" style="display:inline" onsubmit="return confirm('Delete?');">
+          <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ garden.id) }}">
+          <button type="submit">delete</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No gardens found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

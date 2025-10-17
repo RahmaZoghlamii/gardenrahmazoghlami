@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Garden Details</h1>
+
+<ul>
+  <li>ID: {{ garden.id }}</li>
+  <li>Name: {{ garden.name }}</li>
+  <li>Location: {{ garden.location }}</li>
+  <li>Status: {{ garden.status ? 'Active' : 'Inactive' }}</li>
+  <li>Visit date: {{ garden.visitdate ? garden.visitdate|date('Y-m-d') : '' }}</li>
+</ul>
+
+<a href="{{ path('garden_edit', {id: garden.id}) }}">Edit</a> |
+<a href="{{ path('garden_index') }}">Back</a>
+{% endblock %}
